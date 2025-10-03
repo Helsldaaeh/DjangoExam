@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Редактировать {{ note.title }}{% endblock %}
+
+{% block content %}
+    <h1>Редактировать заметку</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div>
+            <label for="{{ form.title.id_for_label }}">Заголовок:</label>
+            {{ form.title }}
+            {% if form.title.errors %}
+                <div class="error">{{ form.title.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label for="{{ form.text.id_for_label }}">Текст:</label>
+            {{ form.text }}
+            {% if form.text.errors %}
+                <div class="error">{{ form.text.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <button type="submit">Сохранить изменения</button>
+    </form>
+    
+    <a href="{% url 'retrieve' note.id %}">Отмена</a>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ note.title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ note.title }}</h1>
+    
+    <div class="note">
+        <p>{{ note.text|linebreaks }}</p>
+        <small>
+            Автор: {{ note.author.username }}<br>
+            Создано: {{ note.created_at|date:"d.m.Y H:i" }}<br>
+            Обновлено: {{ note.updated_at|date:"d.m.Y H:i" }}
+        </small>
+    </div>
+    
+    {% if user == note.author %}
+        <div>
+            <a href="{% url 'update' note.id %}">Редактировать</a>
+            <a href="{% url 'delete' note.id %}" style="color: red; margin-left: 10px;">Удалить</a>
+        </div>
+    {% endif %}
+    
+    <a href="{% url 'note-list' %}">Назад к списку заметок</a>
+{% endblock %}

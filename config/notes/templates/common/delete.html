@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Удалить {{ note.title }}{% endblock %}
+
+{% block content %}
+    <h1>Удаление заметки</h1>
+    
+    <div class="note">
+        <h3>{{ note.title }}</h3>
+        <p>{{ note.text|truncatewords:50 }}</p>
+    </div>
+    
+    <p>Вы уверены, что хотите удалить эту заметку? Это действие нельзя отменить.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background: red; color: white;">Да, удалить</button>
+        <a href="{% url 'retrieve' note.id %}">Отмена</a>
+    </form>
+{% endblock %}
